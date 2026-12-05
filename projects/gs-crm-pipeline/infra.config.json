@@ -1,0 +1,27 @@
+{
+  "project": "gs-crm-pipeline",
+  "cloudTarget": "self-hosted",
+  "port": 4101,
+  "database": {
+    "engine": "postgresql",
+    "version": "16",
+    "name": "gs_gs_crm_pipeline",
+    "host": "postgres",
+    "port": 5432,
+    "sslMode": "prefer",
+    "migrationsDir": "backend/core/migrations"
+  },
+  "cache": {
+    "engine": "redis",
+    "version": "7",
+    "host": "redis",
+    "port": 6379,
+    "keyPrefix": "gs_crm:"
+  },
+  "objectStorage": {
+    "engine": "minio",
+    "endpoint": "http://minio:9000",
+    "bucket": "gs-crm-pipeline-artifacts",
+    "region": "us-east-1"
+  }
+}

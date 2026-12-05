@@ -1,0 +1,12 @@
+{
+  "slug": "gs-inventory-erp",
+  "name": "GS Inventory & Purchase Order ERP",
+  "description": "Warehouse Inventory & Purchase Order ERP with SKUs, stock movements, purchase orders, and scanner webhooks.",
+  "stack": "react-vite-tailwind-encore-postgres",
+  "cloudTarget": "self-hosted",
+  "port": 4110,
+  "dbName": "gs_gs_inventory_erp",
+  "gitBranch": "feat/gs-inventory-erp",
+  "verified": true,
+  "verificationSummary": "TypeScript Strict Check: PASS | Vitest Suite: PASS | Production Frontend Build: PASS"
+}

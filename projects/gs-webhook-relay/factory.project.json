@@ -1,0 +1,12 @@
+{
+  "slug": "gs-webhook-relay",
+  "name": "GS Event Bus & Webhook Gateway",
+  "description": "Event Bus & Webhook Gateway with subscriptions, HMAC signing, delivery ledger, dead-letter retries, and RBAC.",
+  "stack": "react-vite-tailwind-encore-postgres",
+  "cloudTarget": "self-hosted",
+  "port": 4107,
+  "dbName": "gs_gs_webhook_relay",
+  "gitBranch": "feat/gs-webhook-relay",
+  "verified": true,
+  "verificationSummary": "TypeScript Strict Check: PASS | Vitest Suite: PASS | Production Frontend Build: PASS"
+}

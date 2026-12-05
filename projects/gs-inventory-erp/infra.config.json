@@ -1,0 +1,31 @@
+{
+  "project": "gs-inventory-erp",
+  "name": "GS Inventory & Purchase Order ERP",
+  "port": 4110,
+  "cloudTarget": "self-hosted",
+  "database": {
+    "engine": "postgresql",
+    "version": "16",
+    "name": "gs_gs_inventory_erp",
+    "host": "${PGHOST:-localhost}",
+    "port": 5432,
+    "poolMax": 20
+  },
+  "redis": {
+    "version": "7",
+    "namespace": "gs-inventory-erp:*",
+    "url": "${REDIS_URL:-redis://localhost:6379}"
+  },
+  "storage": {
+    "provider": "minio",
+    "bucket": "gs-inventory-erp-assets",
+    "endpoint": "${MINIO_ENDPOINT:-http://localhost:9000}"
+  },
+  "security": {
+    "jwtAlgorithm": "HS256",
+    "passwordHash": "scrypt",
+    "webhookSignatureHeader": "X-GS-Signature",
+    "webhookTimestampHeader": "X-GS-Timestamp",
+    "replayWindowSeconds": 300
+  }
+}

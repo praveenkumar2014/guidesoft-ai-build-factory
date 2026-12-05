@@ -1,0 +1,26 @@
+{
+  "slug": "gs-devops-pulse",
+  "name": "GS DevOps Uptime & Incident Pulse",
+  "port": 4104,
+  "cloudTarget": "self-hosted",
+  "services": {
+    "postgres": {
+      "version": "16",
+      "database": "gs_gs_devops_pulse",
+      "host": "localhost",
+      "port": 5432,
+      "sslMode": "disable"
+    },
+    "redis": {
+      "version": "7",
+      "host": "localhost",
+      "port": 6379,
+      "keyPrefix": "gs-devops-pulse:"
+    },
+    "minio": {
+      "endpoint": "http://localhost:9000",
+      "bucket": "gs-devops-pulse-assets",
+      "region": "us-east-1"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://encore.dev/schemas/infra.config.json",
+  "project": "gs-webhook-relay",
+  "cloudTarget": "self-hosted",
+  "port": 4107,
+  "postgres": {
+    "engine": "postgresql",
+    "version": "16",
+    "database": "gs_gs_webhook_relay",
+    "host": "${PGHOST:-127.0.0.1}",
+    "port": 5432,
+    "sslMode": "prefer",
+    "poolMaxConns": 20
+  },
+  "redis": {
+    "engine": "redis",
+    "version": "7",
+    "url": "${REDIS_URL:-redis://127.0.0.1:6379}"
+  },
+  "objectStorage": {
+    "engine": "minio",
+    "endpoint": "${MINIO_ENDPOINT:-http://127.0.0.1:9000}",
+    "bucket": "gs-webhook-relay-payloads",
+    "region": "us-east-1"
+  }
+}

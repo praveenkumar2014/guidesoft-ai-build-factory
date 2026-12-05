@@ -1,0 +1,8 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "GS Talent ATS & Interview Hub",
+    "version": "1.0.0"
+  },
+  "paths": {}
+}

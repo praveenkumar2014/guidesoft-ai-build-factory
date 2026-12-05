@@ -1,0 +1,9 @@
+{
+  "slug": "gs-devops-pulse",
+  "name": "GS DevOps Uptime & Incident Pulse",
+  "description": "Isolated full-stack endpoint monitoring, latency telemetry, incident command workflow, public status summary, HMAC-SHA256 alert webhook ingestion, and RBAC platform.",
+  "stack": "react-vite-tailwind-encore-postgres",
+  "cloudTarget": "self-hosted",
+  "verified": true,
+  "verificationSummary": "TypeScript strict check (tsc --noEmit), Vitest integration suite (7 test groups), and Vite production build verified."
+}

@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "encore-local": {
+      "command": "encore",
+      "args": ["mcp", "run"],
+      "description": "Local Encore.ts application topology, traces, and API inspection MCP"
+    },
+    "guidesoft-factory": {
+      "command": "node",
+      "args": ["/Users/mac/Workspace/00-CONTROL-CENTER/factory-platform/runtime/mcp-bridge.mjs"],
+      "description": "GUIDESOFT AI BUILD FACTORY Registry, Queue, Ledger, and Workspace MCP"
+    }
+  }
+}

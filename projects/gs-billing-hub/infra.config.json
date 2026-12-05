@@ -1,0 +1,27 @@
+{
+  "project": "gs-billing-hub",
+  "displayName": "GS Dual-Gateway Billing Hub",
+  "port": 4103,
+  "postgres": {
+    "version": "16",
+    "database": "gs_gs_billing_hub",
+    "host": "localhost",
+    "port": 5432,
+    "sslMode": "prefer"
+  },
+  "redis": {
+    "version": "7",
+    "host": "localhost",
+    "port": 6379,
+    "keyPrefix": "gs-billing-hub:"
+  },
+  "minio": {
+    "endpoint": "http://localhost:9000",
+    "bucket": "gs-billing-hub-assets",
+    "region": "ap-south-1"
+  },
+  "gateways": {
+    "IN": "razorpay",
+    "defaultInternational": "paypal"
+  }
+}

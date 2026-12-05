@@ -1,0 +1,35 @@
+{
+  "name": "gs-talent-ats",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "GS Talent ATS & Interview Hub — Job requisitions, candidate stage pipeline, interview rubric scorecards, HMAC-SHA256 job-board webhooks, and RBAC.",
+  "scripts": {
+    "dev": "node --experimental-strip-types backend/server.ts",
+    "dev:frontend": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4108",
+    "start": "node --experimental-strip-types backend/server.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "encore.dev": "^1.58.10",
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "zod": "^3.24.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.4.1",
+    "autoprefixer": "^10.4.21",
+    "postcss": "^8.5.3",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.3"
+  }
+}

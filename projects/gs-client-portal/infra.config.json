@@ -1,0 +1,27 @@
+{
+  "project": "gs-client-portal",
+  "name": "GS IT Solutions Client Portal",
+  "port": 4106,
+  "postgres": {
+    "image": "postgres:16-alpine",
+    "database": "gs_gs_client_portal",
+    "port": 5432,
+    "sslMode": "prefer"
+  },
+  "redis": {
+    "image": "redis:7-alpine",
+    "keyPrefix": "gs-client-portal:",
+    "port": 6379
+  },
+  "minio": {
+    "image": "minio/minio:latest",
+    "bucket": "gs-client-portal-assets",
+    "region": "us-east-1",
+    "apiPort": 9000,
+    "consolePort": 9001
+  },
+  "standaloneRuntime": {
+    "engine": "node:sqlite",
+    "defaultPort": 4106
+  }
+}

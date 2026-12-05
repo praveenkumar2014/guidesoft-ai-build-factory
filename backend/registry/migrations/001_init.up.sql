@@ -1,0 +1,14 @@
+CREATE TABLE IF NOT EXISTS registry_projects (
+  id TEXT PRIMARY KEY,
+  slug TEXT UNIQUE NOT NULL,
+  name TEXT NOT NULL,
+  description TEXT NOT NULL,
+  status TEXT NOT NULL,
+  workspace_path TEXT UNIQUE NOT NULL,
+  git_branch TEXT UNIQUE NOT NULL,
+  db_name TEXT UNIQUE NOT NULL,
+  port INTEGER UNIQUE NOT NULL,
+  progress INTEGER NOT NULL DEFAULT 0,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);

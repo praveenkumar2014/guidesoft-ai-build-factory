@@ -1,0 +1,77 @@
+{
+  "version": "1.0.0",
+  "agents": [
+    {
+      "id": "product-architect",
+      "name": "Product Architect",
+      "order": 1,
+      "dependsOn": [],
+      "responsibilities": ["Domain modeling", "Bounded contexts", "Feature specs", "Acceptance criteria"],
+      "artifacts": ["docs/ARCHITECTURE.md", "encore.app"]
+    },
+    {
+      "id": "ux-ui-designer",
+      "name": "UX/UI Designer",
+      "order": 2,
+      "dependsOn": ["product-architect"],
+      "responsibilities": ["Design system tokens", "Responsive layout grid", "Dark/Light themes", "Component inventory"],
+      "artifacts": ["frontend/src/styles/tokens.css", "frontend/src/components/ui/"]
+    },
+    {
+      "id": "database-architect",
+      "name": "Database Architect",
+      "order": 3,
+      "dependsOn": ["product-architect"],
+      "responsibilities": ["PostgreSQL schema", "Up/Down migrations", "Indexes & foreign keys", "Tenant/project DB isolation"],
+      "artifacts": ["backend/*/migrations/001_init.up.sql"]
+    },
+    {
+      "id": "api-engineer",
+      "name": "API Engineer",
+      "order": 4,
+      "dependsOn": ["product-architect", "database-architect"],
+      "responsibilities": ["REST endpoint contracts", "OpenAPI 3.1 schema", "Zod/runtime validation", "Webhook payload schemas"],
+      "artifacts": ["API_CONTRACTS.md", "openapi.json"]
+    },
+    {
+      "id": "backend-engineer",
+      "name": "Backend Engineer",
+      "order": 5,
+      "dependsOn": ["database-architect", "api-engineer"],
+      "responsibilities": ["Encore.ts services", "Auth & RBAC", "Pub/Sub topics", "Webhook HMAC verification", "Object storage & Redis hooks"],
+      "artifacts": ["backend/"]
+    },
+    {
+      "id": "frontend-engineer",
+      "name": "Frontend Engineer",
+      "order": 6,
+      "dependsOn": ["ux-ui-designer", "api-engineer"],
+      "responsibilities": ["React + TypeScript SPA", "Typed API client", "Auth UI", "Interactive CRUD & real-time state"],
+      "artifacts": ["frontend/src/"]
+    },
+    {
+      "id": "qa-engineer",
+      "name": "QA Engineer",
+      "order": 7,
+      "dependsOn": ["backend-engineer", "frontend-engineer"],
+      "responsibilities": ["Vitest unit & API integration tests", "Typecheck verification", "Production frontend build check"],
+      "artifacts": ["tests/"]
+    },
+    {
+      "id": "security-auditor",
+      "name": "Security Auditor",
+      "order": 8,
+      "dependsOn": ["backend-engineer", "frontend-engineer"],
+      "responsibilities": ["RBAC fail-closed audit", "SQL injection check", "Secret scanning", "Path traversal & CORS check"],
+      "artifacts": ["docs/SECURITY_AUDIT.md"]
+    },
+    {
+      "id": "devops-engineer",
+      "name": "DevOps Engineer",
+      "order": 9,
+      "dependsOn": ["qa-engineer", "security-auditor"],
+      "responsibilities": ["Dockerfile & docker-compose.yml", "Encore infra.config.json", "AWS/GCP Terraform templates", ".env.example", "README & DEPLOYMENT.md"],
+      "artifacts": ["Dockerfile", "docker-compose.yml", "infra.config.json", ".env.example", "README.md", "DEPLOYMENT.md"]
+    }
+  ]
+}

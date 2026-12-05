@@ -1,0 +1,30 @@
+{
+  "slug": "gs-talent-ats",
+  "name": "GS Talent ATS & Interview Hub",
+  "port": 4108,
+  "postgres": {
+    "database": "gs_gs_talent_ats",
+    "host": "localhost",
+    "port": 5432,
+    "sslMode": "disable",
+    "poolMax": 20
+  },
+  "redis": {
+    "host": "localhost",
+    "port": 6379,
+    "namespace": "gs-talent-ats:*"
+  },
+  "minio": {
+    "endpoint": "localhost",
+    "port": 9000,
+    "bucket": "gs-talent-ats-assets",
+    "useSSL": false
+  },
+  "security": {
+    "jwtAlgorithm": "HS256",
+    "passwordHash": "scrypt",
+    "webhookSignatureHeader": "X-GS-Signature",
+    "webhookTimestampHeader": "X-GS-Timestamp",
+    "webhookReplayWindowSeconds": 300
+  }
+}

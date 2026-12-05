@@ -1,0 +1,39 @@
+{
+  "$schema": "https://encore.dev/schemas/infra.config.schema.json",
+  "sql_servers": [
+    {
+      "host": "${PGHOST}:5432",
+      "databases": {
+        "__PROJECT_DB__": {
+          "username": "__PROJECT_DB_USER__",
+          "password": { "$env": "PROJECT_DB_PASSWORD" }
+        }
+      }
+    }
+  ],
+  "redis": {
+    "__PROJECT_CACHE__": {
+      "host": "${REDIS_HOST}:6379",
+      "database_index": 0,
+      "auth": {
+        "type": "acl",
+        "username": "default",
+        "password": { "$env": "REDIS_PASSWORD" }
+      }
+    }
+  },
+  "object_storage": [
+    {
+      "type": "s3",
+      "endpoint": "${MINIO_ENDPOINT}",
+      "region": "us-east-1",
+      "access_key_id": { "$env": "MINIO_ACCESS_KEY" },
+      "secret_access_key": { "$env": "MINIO_SECRET_KEY" },
+      "buckets": {
+        "__PROJECT_BUCKET__": {
+          "name": "__PROJECT_BUCKET__"
+        }
+      }
+    }
+  ]
+}

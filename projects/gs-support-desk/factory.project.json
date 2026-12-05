@@ -1,0 +1,12 @@
+{
+  "slug": "gs-support-desk",
+  "name": "GS Support Desk & SLA Ticketing",
+  "description": "Omnichannel Helpdesk & SLA Ticketing with priority SLAs, public/internal comments, escalation webhooks, and RBAC.",
+  "stack": "react-vite-tailwind-encore-postgres",
+  "cloudTarget": "self-hosted",
+  "port": 4109,
+  "dbName": "gs_gs_support_desk",
+  "gitBranch": "feat/gs-support-desk",
+  "verified": true,
+  "verificationSummary": "TypeScript Strict Check: PASS | Vitest Suite: PASS | Production Frontend Build: PASS"
+}

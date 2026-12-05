@@ -1,0 +1,21 @@
+{
+  "slug": "gs-knowledge-vault",
+  "name": "GS Knowledge Vault & Docs Studio",
+  "port": 4105,
+  "postgres": {
+    "database": "gs_gs_knowledge_vault",
+    "host": "localhost",
+    "port": 5432,
+    "sslMode": "disable"
+  },
+  "redis": {
+    "namespace": "gs-knowledge-vault:",
+    "host": "localhost",
+    "port": 6379
+  },
+  "minio": {
+    "bucket": "gs-knowledge-vault-assets",
+    "endpoint": "localhost:9000",
+    "useSSL": false
+  }
+}

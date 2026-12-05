@@ -1,0 +1,12 @@
+{
+  "slug": "gs-client-portal",
+  "name": "GS IT Solutions Client Portal",
+  "description": "IT Agency Client & Milestone Portal with engagements, milestone sign-off, deliverables, budgets, and webhooks.",
+  "stack": "react-vite-tailwind-encore-postgres",
+  "cloudTarget": "self-hosted",
+  "port": 4106,
+  "dbName": "gs_gs_client_portal",
+  "gitBranch": "feat/gs-client-portal",
+  "verified": true,
+  "verificationSummary": "TypeScript Strict Check: PASS | Vitest Suite: PASS | Production Frontend Build: PASS"
+}

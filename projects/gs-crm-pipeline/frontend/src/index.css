@@ -1,0 +1,38 @@
+@import "./styles/tokens.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .bg-canvas {
+    background-color: var(--bg-canvas);
+  }
+  .bg-surface {
+    background-color: var(--bg-surface);
+  }
+  .bg-elevated {
+    background-color: var(--bg-elevated);
+  }
+  .text-primary {
+    color: var(--text-primary);
+  }
+  .text-secondary {
+    color: var(--text-secondary);
+  }
+  .text-muted {
+    color: var(--text-muted);
+  }
+  .border-theme {
+    border-color: var(--border-default);
+  }
+  .border-theme-strong {
+    border-color: var(--border-strong);
+  }
+  .shadow-theme {
+    box-shadow: var(--shadow-card);
+  }
+  .shadow-theme-modal {
+    box-shadow: var(--shadow-modal);
+  }
+}

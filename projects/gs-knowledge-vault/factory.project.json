@@ -1,0 +1,12 @@
+{
+  "slug": "gs-knowledge-vault",
+  "name": "GS Knowledge Vault & Docs Studio",
+  "description": "Knowledge Base & Document Studio with collections, markdown docs, full-text search, revisions, and sync webhooks.",
+  "stack": "react-vite-tailwind-encore-postgres",
+  "cloudTarget": "self-hosted",
+  "port": 4105,
+  "dbName": "gs_gs_knowledge_vault",
+  "gitBranch": "feat/gs-knowledge-vault",
+  "verified": true,
+  "verificationSummary": "TypeScript Strict Check: PASS | Vitest Suite: PASS | Production Frontend Build: PASS"
+}

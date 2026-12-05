@@ -1,0 +1,12 @@
+node_modules
+.next
+dist
+build
+.git
+.env
+.env.*
+!.env.example
+npm-debug.log*
+.DS_Store
+__pycache__
+.venv

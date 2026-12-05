@@ -1,0 +1,22 @@
+services:
+  app:
+    build: .
+    ports:
+      - "4110:4110"
+    env_file:
+      - .env.example
+    depends_on:
+      - postgres
+      - redis
+      - minio
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: gs_gs_inventory_erp
+      POSTGRES_USER: gs_inventory_erp_user
+      POSTGRES_PASSWORD: change_me
+  redis:
+    image: redis:7-alpine
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"

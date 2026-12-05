@@ -1,0 +1,71 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: gs-devops-pulse-postgres
+    environment:
+      POSTGRES_DB: gs_gs_devops_pulse
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+    ports:
+      - "5434:5432"
+    volumes:
+      - gs_devops_pulse_pgdata:/var/lib/postgresql/data
+      - ./backend/core/migrations/001_init.up.sql:/docker-entrypoint-initdb.d/001_init.up.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d gs_gs_devops_pulse"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: gs-devops-pulse-redis
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "6384:6379"
+    volumes:
+      - gs_devops_pulse_redis:/data
+
+  minio:
+    image: minio/minio:latest
+    container_name: gs-devops-pulse-minio
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ACCESS_KEY:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_SECRET_KEY:-minioadmin123}
+    ports:
+      - "9004:9000"
+      - "9014:9001"
+    volumes:
+      - gs_devops_pulse_minio:/data
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: gs-devops-pulse-app
+    environment:
+      PORT: 4104
+      NODE_ENV: production
+      DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD:-postgres}@postgres:5432/gs_gs_devops_pulse
+      REDIS_URL: redis://redis:6379/4
+      REDIS_KEY_PREFIX: "gs-devops-pulse:"
+      MINIO_ENDPOINT: http://minio:9000
+      MINIO_BUCKET: gs-devops-pulse-assets
+      SQLITE_PATH: /app/data/gs_devops_pulse.sqlite
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-production-32-chars-min}
+      WEBHOOK_SIGNING_SECRET: ${WEBHOOK_SIGNING_SECRET:-change-webhook-secret-in-prod}
+    ports:
+      - "4104:4104"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+      minio:
+        condition: service_started
+
+volumes:
+  gs_devops_pulse_pgdata:
+  gs_devops_pulse_redis:
+  gs_devops_pulse_minio:

@@ -1,0 +1,15 @@
+services:
+  factory:
+    build: .
+    ports:
+      - "4040:4040"
+    environment:
+      FACTORY_PORT: "4040"
+      FACTORY_MAX_CONCURRENT_PROJECTS: "12"
+      FACTORY_WORKSPACE_ROOT: "/workspaces"
+    volumes:
+      - ../../01-ACTIVE-PROJECTS:/workspaces
+      - factory_data:/app/data
+
+volumes:
+  factory_data:

@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* GUIDESOFT Dual-Theme Design System Tokens */
+:root {
+  --gs-bg: #f4f7fb;
+  --gs-surface: #ffffff;
+  --gs-surface-muted: #eef3fa;
+  --gs-border: #dbe4f0;
+  --gs-text: #0f172a;
+  --gs-text-muted: #475569;
+  --gs-primary: #0284c7;
+  --gs-primary-hover: #0369a1;
+  --gs-accent: #6366f1;
+  --gs-success: #10b981;
+  --gs-warning: #f59e0b;
+  --gs-danger: #ef4444;
+  --gs-radius-sm: 0.5rem;
+  --gs-radius-md: 0.75rem;
+  --gs-radius-lg: 1rem;
+}
+
+.dark {
+  --gs-bg: #070b14;
+  --gs-surface: #0d1322;
+  --gs-surface-muted: #141d31;
+  --gs-border: #1e293b;
+  --gs-text: #f8fafc;
+  --gs-text-muted: #94a3b8;
+  --gs-primary: #38bdf8;
+  --gs-primary-hover: #0ea5e9;
+  --gs-accent: #818cf8;
+  --gs-success: #34d399;
+  --gs-warning: #fbbf24;
+  --gs-danger: #f87171;
+}
+
+body {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  background-color: var(--gs-bg);
+  color: var(--gs-text);
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.gs-glass {
+  background: color-mix(in srgb, var(--gs-surface) 88%, transparent);
+  backdrop-filter: blur(12px);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gs-border);
+  border-radius: 9999px;
+}

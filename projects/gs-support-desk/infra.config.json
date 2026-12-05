@@ -1,0 +1,25 @@
+{
+  "slug": "gs-support-desk",
+  "name": "GS Support Desk & SLA Ticketing",
+  "port": 4109,
+  "cloudTarget": "self-hosted",
+  "database": {
+    "engine": "postgresql",
+    "version": "16",
+    "name": "gs_gs_support_desk",
+    "user": "gs_support_user",
+    "port": 5432,
+    "standaloneFallback": "node:sqlite"
+  },
+  "redis": {
+    "version": "7",
+    "keyPrefix": "gs-support-desk:",
+    "port": 6379
+  },
+  "objectStorage": {
+    "engine": "minio",
+    "bucket": "gs-support-desk-assets",
+    "port": 9000,
+    "consolePort": 9001
+  }
+}

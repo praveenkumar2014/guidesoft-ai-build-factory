@@ -1,0 +1,12 @@
+{
+  "slug": "gs-billing-hub",
+  "name": "GS Dual-Gateway Billing Hub",
+  "description": "Dual-Gateway Invoicing & Subscription Hub with GST/tax routing (Razorpay/PayPal), HMAC settlement webhooks, and RBAC.",
+  "stack": "react-vite-tailwind-encore-postgres",
+  "cloudTarget": "self-hosted",
+  "port": 4103,
+  "dbName": "gs_gs_billing_hub",
+  "gitBranch": "feat/gs-billing-hub",
+  "verified": true,
+  "verificationSummary": "TypeScript Strict Check: PASS | Vitest Suite: PASS | Production Frontend Build: PASS"
+}

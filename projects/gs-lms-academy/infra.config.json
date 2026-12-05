@@ -1,0 +1,23 @@
+{
+  "project": "gs-lms-academy",
+  "name": "GS LMS & Certification Portal",
+  "port": 4102,
+  "postgres": {
+    "host": "localhost",
+    "port": 5432,
+    "database": "gs_gs_lms_academy",
+    "sslMode": "disable",
+    "poolMax": 20
+  },
+  "redis": {
+    "host": "localhost",
+    "port": 6379,
+    "keyPrefix": "gs-lms-academy:"
+  },
+  "minio": {
+    "endpoint": "localhost",
+    "port": 9000,
+    "useSSL": false,
+    "bucket": "gs-lms-academy-assets"
+  }
+}

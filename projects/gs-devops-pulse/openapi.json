@@ -1,0 +1,83 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "GS DevOps Uptime & Incident Pulse API",
+    "version": "1.0.0",
+    "description": "Endpoint monitors CRUD, uptime probe simulation & latency metrics, incident lifecycle, public status summary, and HMAC-SHA256 alert webhook ingestion."
+  },
+  "servers": [
+    { "url": "http://localhost:4104", "description": "Local Standalone Server" }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  },
+  "paths": {
+    "/api/health": {
+      "get": { "summary": "Health check", "responses": { "200": { "description": "Service healthy" } } }
+    },
+    "/api/status/public": {
+      "get": { "summary": "Public status summary", "responses": { "200": { "description": "Aggregate system status" } } }
+    },
+    "/api/auth/register": {
+      "post": { "summary": "Register account", "responses": { "201": { "description": "User created" }, "400": { "description": "Validation error" }, "409": { "description": "Duplicate email" } } }
+    },
+    "/api/auth/login": {
+      "post": { "summary": "Authenticate user", "responses": { "200": { "description": "JWT issued" }, "401": { "description": "Invalid credentials" } } }
+    },
+    "/api/auth/me": {
+      "get": { "summary": "Current user profile", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Authenticated user" }, "401": { "description": "Unauthorized" } } }
+    },
+    "/api/auth/users": {
+      "get": { "summary": "List users (admin)", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "User list" }, "403": { "description": "Forbidden" } } },
+      "post": { "summary": "Create user with role (admin)", "security": [{ "bearerAuth": [] }], "responses": { "201": { "description": "User created" }, "403": { "description": "Forbidden" } } }
+    },
+    "/api/auth/users/{id}/role": {
+      "patch": { "summary": "Update user role (admin)", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Role updated" }, "403": { "description": "Forbidden" } } }
+    },
+    "/api/monitors": {
+      "get": { "summary": "List endpoint monitors", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Monitors array" } } },
+      "post": { "summary": "Create endpoint monitor", "security": [{ "bearerAuth": [] }], "responses": { "201": { "description": "Monitor created" }, "400": { "description": "Validation error" }, "403": { "description": "Forbidden" } } }
+    },
+    "/api/monitors/{id}": {
+      "patch": { "summary": "Update endpoint monitor", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Monitor updated" }, "403": { "description": "Forbidden" }, "404": { "description": "Not found" } } },
+      "delete": { "summary": "Delete endpoint monitor (admin)", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Deleted" }, "403": { "description": "Forbidden" } } }
+    },
+    "/api/monitors/{id}/check": {
+      "post": { "summary": "Run or simulate uptime check", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Check recorded" } } }
+    },
+    "/api/monitors/{id}/checks": {
+      "get": { "summary": "Get monitor check history and percentiles", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Checks and latency metrics" } } }
+    },
+    "/api/metrics/summary": {
+      "get": { "summary": "Fleet telemetry summary", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Aggregate metrics" } } }
+    },
+    "/api/incidents": {
+      "get": { "summary": "List incidents", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Incidents list" } } },
+      "post": { "summary": "Create incident", "security": [{ "bearerAuth": [] }], "responses": { "201": { "description": "Incident created" } } }
+    },
+    "/api/incidents/{id}": {
+      "get": { "summary": "Get incident with timeline", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Incident details" } } }
+    },
+    "/api/incidents/{id}/acknowledge": {
+      "post": { "summary": "Acknowledge incident", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Incident acknowledged" } } }
+    },
+    "/api/incidents/{id}/resolve": {
+      "post": { "summary": "Resolve incident", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Incident resolved" } } }
+    },
+    "/api/webhooks/alerts": {
+      "post": { "summary": "Ingest HMAC-SHA256 signed alert webhook", "responses": { "202": { "description": "Accepted" }, "200": { "description": "Deduplicated" }, "401": { "description": "Invalid HMAC signature" } } }
+    },
+    "/api/webhooks/deliveries": {
+      "get": { "summary": "List webhook audit log", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Deliveries list" } } }
+    },
+    "/api/webhooks/test-dispatch": {
+      "post": { "summary": "Dispatch signed test webhook alert", "security": [{ "bearerAuth": [] }], "responses": { "202": { "description": "Dispatched and accepted" } } }
+    }
+  }
+}
